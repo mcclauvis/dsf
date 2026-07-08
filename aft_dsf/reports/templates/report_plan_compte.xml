@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- <record id="paperformat__paysage" model="report.paperformat">
+        <field name="name">PAPIER FORMAT PAYSAGE (COMPTA)</field>
+        <field name="default" eval="True"/>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_line" eval="True"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">90</field>
+    </record> -->
+    <report
+    id="action_report_plan_compte"
+    model="plan.compte"
+    string="Plan des  comptes"
+    menu="False"
+    report_type="qweb-html"
+    name="accounting_pdf_reports.report_plan_compte"
+    file="accounting_pdf_reports.report_plan_compte"
+    />
+
+    <!-- <record id="action_report_sup_balance" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat__paysage"/>
+    </record> -->
+    <template id="report_plan_compte">
+        <t t-call="web.html_container">
+                <div class="page">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr class="text-center">
+                                <th class="text-center" align="center" style="padding:4px;  padding-left: 2mm;">
+                                      <span t-esc="res_company.name"/> <br/>   <img class="image" alt="campost" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo)" style="max-height:2.5cm; max-width:4cm; margin-top: 100px;" />                
+                                </th>
+                                <th class="text-center" style="padding:4px;  padding-left: 2mm;" colspan="5">
+                                    <br/>                               
+                                    <p t-if="data['type_compte'] == 'comptable'"><h2>PLAN DE COMPTE GÉNÉRAL  <span t-esc="data.get('an')"/></h2></p>
+                                    <p t-if="data['type_compte'] == 'analytique'"><h2>PLAN DE COMPTE ANALYTIQUE AXE METIER <span t-esc="data.get('an')"/></h2></p>
+                                    <p t-if="data['type_compte'] == 'geo'"><h2>PLAN DE COMPTE ANALYTIQUE AXE GEOGRAPHIQUE <span t-esc="data.get('an')"/></h2></p>
+                                    <p t-if="data['type_compte'] == 'tiers'"><p t-if="data['tiers'] == 'all'"><h2>PLAN DE COMPTE DES TIERS <span t-esc="data.get('an')"/></h2></p></p>
+                                    <p t-if="data['type_compte'] == 'tiers'"><p t-if="data['tiers'] == 'cli'"><h2>PLAN DE COMPTE DES TIERS CLIENTS <span t-esc="data.get('an')"/></h2></p></p>
+                                    <p t-if="data['type_compte'] == 'tiers'"><p t-if="data['tiers'] == 'four'"><h2>PLAN DE COMPTE DES TIERS FOURNISSEURS <span t-esc="data.get('an')"/></h2></p></p>
+                                    <p t-if="data['type_compte'] == 'tiers'"><p t-if="data['tiers'] == 'sal'"><h2>PLAN DE COMPTE DES TIERS SALARIÉS <span t-esc="data.get('an')"/></h2></p></p>
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+<!-- ####################################### PLAN DES COMPTES GENERALE ############################################################################# -->
+                <t t-if="data['type_compte'] == 'comptable'">
+                <t t-set="cpt" t-value="1"/>                             
+                    <table width="100%"  style="width: 100%;border: 2px solid black;border-collapse: collapse;" class="table table-sm table-reports">
+                        <thead style="background-color: #eae5e5">
+                            <tr class="text-center">
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N°</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N° Compte</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Intitulé du Compte</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Nature du Compte</th>
+                            </tr> 
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="Accounts" t-as="account">
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="cpt"/>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.code"/>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.name"/>
+                                </td>                                
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.user_type_id.name"/>
+                                </td>
+                                <t t-set="cpt" t-value="cpt+1"/>                             
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+<!-- ####################################### PLAN DES COMPTES ANALYTIQUE ############################################################################# -->
+                <t t-if="data['type_compte'] == 'analytique'">
+                    <t t-set="cpt" t-value="1"/>
+                    <table width="100%"  style="width: 100%;border: 2px solid black;border-collapse: collapse;" class="table table-sm table-reports">
+                        <thead style="background-color: #eae5e5">
+                            <tr class="text-center">
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N°</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N° Compte</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Intitulé du Compte</th>
+                                <!-- <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Nature du Compte</th> -->
+                            </tr> 
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="Accounts" t-as="account">
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                     <span t-att-style="style" t-esc="cpt"/>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.code"/>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.name"/>
+                                </td>   
+                                <t t-set="cpt" t-value="cpt+1"/>                             
+                                <!-- <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.user_type_id.name"/>
+                                </td> -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+<!-- ####################################### PLAN DES COMPTES geographique ############################################################################# -->
+                <t t-if="data['type_compte'] == 'geo'">
+                <t t-set="cpt" t-value="1"/>                             
+                    <table width="100%"  style="width: 100%;border: 2px solid black;border-collapse: collapse;" class="table table-sm table-reports">
+                        <thead style="background-color: #eae5e5">
+                            <tr class="text-center">
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N°</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N° Compte</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Intitulé du Compte</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Type de Compte</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Catégorie</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">Compte Parent</th>
+                            </tr> 
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="Accounts" t-as="account">
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="cpt"/>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.code"/>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.name"/>
+                                </td>                                
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <t t-if="account.type_compte == 'central'">Centralisateur </t>
+                                    <t t-if="account.type_compte == 'detail'">Détail </t>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <t t-if="account.type_cc == 'all'">Siège </t>
+                                    <t t-if="account.type_cc == 'direction'">Direction</t>
+                                    <t t-if="account.type_cc == 'region'">Région</t>
+                                    <t t-if="account.type_cc == 'post'">Bureau de Poste </t>
+                                </td>
+                                <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account.parent_id.name"/>
+                                </td>  
+                                <t t-set="cpt" t-value="cpt+1"/>                             
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+<!-- ####################################### PLAN DES COMPTES TIERS ############################################################################# -->
+                <t t-if="data['type_compte'] == 'tiers'">
+                <!-- ALL -->
+                    <!-- <t t-if="data['tiers'] == 'all'"> -->
+                        <t t-set="cpt" t-value="1"/>
+                        <table width="100%"  style="width: 100%;border: 2px solid black;border-collapse: collapse;" class="table table-sm table-reports">
+                            <thead style="background-color: #eae5e5">
+                                <tr class="text-center">
+                                    <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N°</th>
+                                    <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Type</th>
+                                    <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >N° Compte</th>
+                                    <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Intitulé du Tiers</th>
+                                    <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;"  >Code postal/Ville</th>
+                                </tr> 
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="Accounts" t-as="account">
+                                    <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="cpt"/>
+                                    </td>
+                                    <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <t t-if="account.customer"> Client </t>
+                                        <t t-if="account.supplier">Four</t>
+                                        <t t-if="account.employee">Salarié </t>
+                                    </td>
+                                    <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <t t-if="account.customer"><span t-att-style="style" t-esc="str(account.property_account_receivable_id.code)[:6]+str(account.name)[:10]"/> </t>
+                                        <t t-if="account.supplier"><span t-att-style="style" t-esc="str(account.property_account_payable_id.code)[:6]+str(account.name)[:10]"/> </t>
+                                        <t t-if="account.employee"><span t-att-style="style" t-esc="str(account.property_account_salarie_id.code)[:6]+str(account.name)[:10]"/> </t>
+                                    </td>
+                                    <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="account.name"/>
+                                    </td>   
+                                    <td class="  text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="account.mobile"/>/<span t-att-style="style" t-esc="account.street"/>
+                                    </td>   
+                                    <t t-set="cpt" t-value="cpt+1"/>                             
+                                    <!-- <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="account.user_type_id.name"/>
+                                    </td> -->
+                                </tr>
+                            </tbody>
+                        </table>
+                    <!-- </t> -->
+
+                </t>
+                </div>
+                <div class="footer">
+                    <div>
+                        <p style="font-size:x-small; margin-top: 2px;" align="center">Direction Générale  Tél : + 237  222 50 70 01 222 50 70 02  Fax : 237 22 22 86 48  BP : 14 411 Boulevard du 20 Mai Yaoundé Cameroun. RC/YAO/2011/B/529 NC: M050400017108N. Site web: www.campost.cm </p>
+                    </div>
+                        <div>
+                            <div align="left" style="display: inline-block">
+                                <p style="font-size: 11px">
+                                    <i>
+                                        Imprimé par LA POSTE REINVENTEE le
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')" />
+                                    </i>
+                                </p>
+                            </div>
+                            <div align="center" style="margin-left: 280px;display: inline-block">
+                                <p style="font-size: 11px;background-color: yellow">
+                                    <span style="color: yellow">------------------</span>
+                                </p>
+                            </div>
+                            <div align="right" style="margin-left: 520px;font-size: 12px;display: inline-block">
+                                <ul class="list-inline">
+                                        <span class="page" />/<span class="topage" />
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+    
+        </t>
+    </template>
+</odoo>

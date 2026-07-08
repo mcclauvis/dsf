@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformatportrait" model="report.paperformat">
+        <field name="name">PAPIER FORMAT portrait (COMPTA)</field>
+        <field name="default" eval="True"/>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_line" eval="True"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="action_reporttresor" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformatportrait"/>
+    </record>
+        <template id="report_tresor">
+            <t t-call="web.html_container">
+                <div class="page">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr>
+                                <td colspan="1" align="center" >
+                                    <img class="image" alt="campost" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo)" style="max-height:2.5cm; max-width:4cm; margin-top: 100px;" />                
+                                </td>
+                                <td colspan="3" align="center" style="padding:4px;">
+                                    <b><h1 align="center">TABLEAU DE FLUX DE TRÉSORERIE <span t-esc="data.get('an')"/></h1></b><br/>
+                                    Période :
+                                    <strong>DU :</strong> <span t-esc="d.strftime('%d/%m/%Y')"/>
+                                    <strong>   Au :</strong> <span t-esc="f.strftime('%d/%m/%Y')"/>
+                                </td>
+                                <td colspan="1" align="center">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table style="width: 100%;border: 2px solid black;border-collapse: collapse;font-size:small;">
+                                <caption align="center">
+                                    <h4>
+                                        <b>
+                                            <span t-esc="res_company.name"/><span t-esc="data.get('an')"/>
+                                        </b>
+                                    </h4>
+                                </caption>
+                                <thead style="background-color: #45a8f5;color:white">
+                                    <tr class="text-center" style="background-color: #45a8f5; font-size: small;">
+                                        <th align="left" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%" >Ref</th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:54%" colspan="2">LIBELLES</th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:6%" >notes</th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:18%" >Exercice Au 31/12/<span t-esc="data.get('an')"/></th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:18%" >Exercice Au 31/12/<span t-esc="int(data.get('an'))-1"/></th>
+                                    </tr> 
+                                </thead> 
+
+                        <tbody>
+                            <tr style="background-color: #3d0640;color:white">
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    ZA
+                                    </td>
+                                    <td align="left" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:50%">
+                                       <b>TRÉSORERIE NETTE AU 1er JANVIER <span t-esc="data.get('an')"/></b> <br/>
+                                       (Trésorerie actif N-1 - Trésorerie passif N-1)
+                                    </td>
+                                    <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                        A
+                                    </td>
+                                    <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    </td>
+                                    <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZA'))"/>
+                                    </td>
+                                    <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    </td>
+                            </tr>
+                            <tr style="background-color: #c7c3c3">
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                   
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    Flux de trésorerie provenant des activités opérationnelles
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>                    
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    FA
+                                </td>
+                                <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>CAPACITÉ D'AUTOFINANCEMENT GLOBALE (CAFG) </b>
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FA'))"/>
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FA'))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    FB
+                                </td>                
+                                <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    - VARIATION DE L'ACTIF CIRCULANT HAO
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FB'))"/>
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FB'))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    FC
+                                </td>                
+                                <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    - VARIATION DES STOCKS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FC'))"/>
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FC'))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    FD
+                                </td>                
+                                <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    - VARIATION DES CRÉANCES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FD'))"/>
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FD'))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    FE
+                                </td>                
+                                <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    + VARIATION DU PASSIF CIRCULANT
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FE'))"/>
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FE'))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>VARIATIN DU BF LIÉ AUX ACTIVITÉS OPERATIONNELLES<br/>
+                                        (FB + FC + FD + FE):  ......</b>
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FB')+tft[0].get('FC')+tft[0].get('FD')+tft[0].get('FE'))"/>
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FB')+tft[2].get('FC')+tft[2].get('FD')+tft[2].get('FE'))"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #070640;color:white;">
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    ZB
+                                    </td>
+                                    <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:36%">
+                                       <b>FLUX DE TRÉSORERIE PROVENANT DES ACTIVITÉS OPÉRATIONNELLES Somme (FA à FE)</b> 
+                                       
+                                    </td>
+                                    <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                        B
+                                    </td>
+                                    <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    </td>
+                                    <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZB'))"/>
+                                    </td>
+                                    <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(tft[3].get('ZB'))"/>
+                                    </td>
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                    <tr style="background-color: #c7c3c3">
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            Flux de trésorerie provenant des activités d'investissements
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>                    
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FF
+                        </td>
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            - DÉCAISSEMENTS LIÉS AUX ACQUISITIONS D'IMMOBILISATIONS INCORPORELLES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FF'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FF'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FG
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            - DÉCAISSEMENTS LIÉS AUX ACQUISITIONS D'IMMOBILISATIONS CORPORELLES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FG'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FG'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FH
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            - DÉCAISSEMENTS LIÉS AUX ACQUISITIONS D'IMMOBILISATIONS FINANCIÈRES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FH'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FH'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FI
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            + ENCAISSEMENTS LIÉS AUX CESSIONS D'IMMOBILISATIONS INCORPORELLES ET CORPORELLES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FI'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FI'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FJ
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            + ENCAISSEMENTS LIÉS AUX CESSIONS D'IMMOBILISATIONS FINANCIÈRES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FJ'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FJ'))"/>
+                        </td>
+                    </tr>
+
+                    <tr style="background-color: #070640;color:white">
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            ZC
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:36%">
+                            <b>FLUX DE TRÉSORERIE PROVENANT DES ACTIVITÉS D'INVESTISSEMENTS Somme (FF à FJ)</b>   
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                C
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZC'))"/>
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[3].get('ZC'))"/>
+                            </td>
+                    </tr>
+<!-- ############################################################################################################"##### -->
+                    <tr style="background-color: #c7c3c3">
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            Flux de trésorerie provenant du financement par les capitaux propres
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>                    
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FK 
+                        </td>
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            + AUGMENTATION DE CAPITAL PAR APPORTS NOUVEAUX
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FK'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FK'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FL
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            + SUBVENTIONS D'INVESTISSEMENTS REÇUES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FL'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FL'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FM
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            - PRÉLÈVEMENTS SUR LE CAPITAL
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FM'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FM'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FN
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            - DIVIDENDES VERSÉES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FN'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FN'))"/>
+                        </td>
+                    </tr>
+
+                    <tr style="background-color: #e2cfe3">
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            ZD
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:36%">
+                            <b>FLUX DE TRÉSORERIE PROVENANT DU FINANCEMENT PAR LES CAPITAUX PROPRES Somme (FK à FN)</b>   
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                D
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZD'))"/>
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[3].get('ZD'))"/>
+                            </td>
+                    </tr>
+                    <tr style="background-color: #c7c3c3">
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            Flux de trésorerie provenant du financement par les capitaux étrangers
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>                    
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FO 
+                        </td>
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            + EMPRUNTS
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FO'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FO'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FP
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            + AUTRES DETTES FINANCIÈRES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FP'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FP'))"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            FQ
+                        </td>                
+                        <td align="left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            - REMBOURSEMENTS DES EMPRUNTS ET AUTRES DETTES FINANCIÈRES
+                        </td>
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[0].get('FQ'))"/>
+                        </td>
+                        <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            <span t-att-style="style" t-esc="format_amount_to_integer(tft[2].get('FQ'))"/>
+                        </td>
+                    </tr>
+
+                    <tr style="background-color: #e2cfe3">
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            ZE
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:36%">
+                            <b>FLUX DE TRÉSORERIE PROVENANT DU FINANCEMENT PAR LES CAPITAUX ETRANGERS Somme (FO à FQ)</b>   
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                E
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZE'))"/>
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[3].get('ZE'))"/>
+                            </td>
+                    </tr>
+                    <tr style="background-color: #070640;color:white">
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            ZF
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:36%">
+                            <b>FLUX DE TRÉSORERIE PROVENANT DES ACTIVITÉS DE FINANCEMENT Somme (D+E)</b>   
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                F
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZF'))"/>
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                 <span t-att-style="style" t-esc="format_amount_to_integer(tft[3].get('ZF'))"/>
+                            </td>
+                    </tr>
+                    <tr style="background-color: #c7c3c3">
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            ZG
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:36%">
+                            <b>VARIATION DE LA TRÉSORERIE NETTE DE LA PÉRIODE (B+C+F)</b>   
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                G
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZG'))"/>
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[3].get('ZG'))"/>
+                            </td>
+                    </tr>
+                    <tr style="background-color: #3d0640;color:white">
+                        <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            ZH
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:36%">
+                               <b>TRÉSORERIE NETTE AU 31 DÉCEMBRE <span t-esc="data.get('an')"/> (G+A)</b><br/>
+                               Contrôle : (Trésorerie actif N - Trésorerie passif N) =
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:4%">
+                                H
+                            </td>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[1].get('ZH'))"/>
+                            </td>
+                            <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                <span t-att-style="style" t-esc="format_amount_to_integer(tft[3].get('ZH'))"/>
+                            </td>
+                    </tr>
+<!-- ############################################################################################################"##### -->
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="footer">
+                    <div>
+                        <p style="font-size:x-small; margin-top: 2px;" align="center">Direction Générale  Tél : + 237  222 50 70 01 222 50 70 02  Fax : 237 22 22 86 48  BP : 14 411 Boulevard du 20 Mai Yaoundé Cameroun. RC/YAO/2011/B/529 NC: M050400017108N. Site web: www.campost.cm </p>
+                    </div>
+                        <div>
+                            <div align="left" style="display: inline-block">
+                                <p style="font-size: 11px">
+                                    <i>
+                                        Imprimé par LA POSTE REINVENTEE le
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')" />
+                                    </i>
+                                </p>
+                            </div>
+                            <div align="center" style="margin-left: 280px;display: inline-block">
+                                <p style="font-size: 11px;background-color: yellow">
+                                    <span >------------------</span>
+                                </p>
+                            </div>
+                            <div align="right" style="margin-left: 520px;font-size: 12px;display: inline-block">
+                                <ul class="list-inline">
+                                        <span class="page" />/<span class="topage" />
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+        </t>
+    </template>
+</odoo>

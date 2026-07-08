@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <report
+            id="action_rapport_balance"
+            model="dsf.balance.rapport"
+            string="Balance Générale"
+            report_type="qweb-html"
+            name="aft_dsf.rapport_balance"
+            file="aft_dsf.rapport_balance"
+            />
+            <report
+            id="action_rapport_balance_xls"
+            model="dsf.balance.rapport"
+            string="Balance Générale XLS"
+            report_type="xlsx"
+            name="aft_dsf.rapport_balance_xls"
+            file="aft_dsf.rapport_balance_xls"
+            />
+            <report
+            id="action_rapport_dsf"
+            model="account.report.dsf"
+            string="DSF Rapport"
+            report_type="xlsx"
+            name="aft_dsf.rapport_dsf_xlsx"
+            file="aft_dsf.rapport_dsf_xlsx"
+            />
+
+            <!-- <report
+            id="action_reporttresor_html"
+            model="account.report.tresor"
+            string="Tableau de flux de trésorerie"
+            report_type="qweb-html"
+            name="aft_dsf.report_tresor"
+            file="aft_dsf.report_tresor"
+            />
+
+
+
+
+ -->
+    </data>
+</odoo>

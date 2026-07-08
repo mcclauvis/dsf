@@ -1,0 +1,828 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+    id="action_report_comptes_resultat"
+    model="account.report.compte.resultat"
+    string="Compte de Résultat"
+    menu="False"
+    report_type="qweb-pdf"
+    name="accounting_pdf_reports.report_compte_resultat"
+    file="accounting_pdf_reports.report_compte_resultat"
+    />
+
+
+    <report
+    id="action_report_comptes_resultat_html"
+    model="account.report.compte.resultat"
+    string="Compte de Résultat"
+    menu="False"
+    report_type="qweb-html"
+    name="accounting_pdf_reports.report_compte_resultat"
+    file="accounting_pdf_reports.report_compte_resultat"
+    />
+
+    <record id="paperformat__portrait" model="report.paperformat">
+        <field name="name">PAPIER FORMAT PORTRAIT (COMPTA)</field>
+        <field name="default" eval="True"/>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_line" eval="True"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="action_report_comptes_resultat" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat__portrait"/>
+    </record>
+    <record id="action_report_comptes_resultat_html" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat__portrait"/>
+    </record>
+
+    <template id="report_compte_resultat">
+        <t t-call="web.html_container">
+                <div class="page">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr>
+                                <td colspan="1" align="center" >
+                                    <img class="image" alt="campost" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo)" style="max-height:2.5cm; max-width:4cm; margin-top: 100px;" />                
+                                </td>
+                                <td colspan="3" align="center" style="padding:4px;">
+                                    <b><h1 align="center">COMPTE DE RÉSULTAT  <span t-esc="data.get('an')"/></h1></b><br/>
+                                    Période :
+                                    <strong>DU :</strong> <span t-esc="d.strftime('%d/%m/%Y')"/>
+                                    <strong>   Au :</strong> <span t-esc="f.strftime('%d/%m/%Y')"/>
+                                </td>
+                                <td colspan="1" align="center">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table style="width: 100%;border: 2px solid black;border-collapse: collapse;font-size:small;">
+                                <caption align="center">
+                                    <h4>
+                                        <b>
+                                            <span t-esc="res_company.name"/><span t-esc="data.get('y')"/>
+                                        </b>
+                                    </h4>
+                                </caption>
+                                <thead style="background-color: #eae5e5">
+                                    <tr class="text-center" style="background-color: #e8f2ec; font-size: small;">
+                                        <th align="left" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:5%" rowspan="2">Ref</th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:35%" rowspan="2">LIBELLES</th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:6%" rowspan="2">notes</th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:27%" >Exercice Au 31/12/<span t-esc="data.get('an')"/></th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:27%" >Exercice Au 31/12/<span t-esc="int(data.get('an'))-1"/></th>
+                                    </tr> 
+                                    <tr class="text-center" style="background-color: #e8f2ec; font-size: small;">
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:27%" >Net</th>
+                                        <th align="center" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;width:27%" >Net</th>
+                                    </tr> 
+                                </thead> 
+    
+                        <tbody>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    TA
+                                    </td>
+                                    <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        VENTES DE MARCHANDISES
+                                    </td>
+                                    <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    </td>
+                                    <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TA')]))"/>
+                                    </td>
+                                    <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TA')]))"/>
+                                    </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RA
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    ACHATS DE MARCHANDISES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right"  class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RA')]))"/>
+                                </td>
+                                 
+                                <td align="right"  class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RA')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RB
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    VARIATION SE STOCK DE MARCHANDISES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RB')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RB')]))"/>
+                                </td>
+                            </tr>
+                                <tr style="background-color: #eae5e5">
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>XA</b>
+                                </td>                
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>MARGE COMMERCIALE</b>(Som de TA à RB)
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XA'))"/>
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XA'))"/>
+                                </td>
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TB
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    VENTES DE PRODUITS FABRIQUÉS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TB')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TB')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                            <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TC
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    TRAVAUX, SERVICES VENDUS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TC')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TC')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TD
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    PRODUITS ACCESSOIRES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TD')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TD')]))"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #eae5e5">
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XB</b>
+                                </td>   
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>CHIFFRE D'AFFAIRE</b>(TA+TB+TC+TD)
+                                </td>
+  
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XB'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XB'))"/>
+                                </td>
+
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TE
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    PRODUCTION STOCKÉE ( OU DESTOCKAGE)
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TE')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TE')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TF
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    PRODUCTION IMMOBILISÉE
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TF')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TF')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TG
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    SUBVENTIONS D'EXPLOTATION
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TG')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TG')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TH
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    AUTRES PRODUITS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TH')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TH')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TI
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    TRANSFERT DE CHARGE D'EXPLOITATION
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TI')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TI')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RC
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    ACHATS DE MATIÈRES PREMIÈRES ET FOURNITURES LIÉES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RC')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RC')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RD
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    VARIATIONS DE STOCKS DE MATIÈRES PREMIÈRES ET FOURNITURES LIÉES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RD')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RD')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RE
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    AUTRES ACHATS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RE')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RE')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RF
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    VARIATIONS DE STOCKS D'AUTRES APPROVISIONNEMENTS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RF')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RF')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RG
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    TRANSPORTS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RG')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RG')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RH
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    SERVICES EXTÉRIEURS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RH')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RH')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RI
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    IMPOTS ET TAXES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RI')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RI')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RJ
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    AUTRES SERVICES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RJ')]))"/>
+                                </td>
+                                 
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RJ')]))"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #eae5e5">
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XC</b>
+                                </td>  
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>VALEUR AJOUTÉE</b>(XB+RA+RB) + (Som de TE à RJ)
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XC'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XC'))"/>
+                                </td>
+
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RK
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    CHARGES DE PERSONNELS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RK')]))"/>
+                                </td>
+                                
+                                <td align="right"  class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RK')]))"/>
+                                </td>
+                            </tr>
+
+
+                            <tr style="background-color: #eae5e5">
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XD</b>
+                                </td>  
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>ÉXÉDENT BRUT D'EXPLOITATION</b>(XC + RK)
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XD'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XD'))"/>
+                                </td>
+
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                            <tr>        
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TJ
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    REPRISES D'AMORTISSEMENTS, DE PROVISIONS ET DE DEPRECIATIONS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TJ')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TJ')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RL
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    DOTATIONS AUX AMORTISSEMENTS, AUX PROVISIONS ET DEPRECIATIONS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RL')]))"/>
+                                </td>
+                                
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RL')]))"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #eae5e5">
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XE</b>
+                                </td>  
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>RESULTAT D'EXPLOITATION</b>(XD+TJ+RL)
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XE'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XE'))"/>
+                                </td>
+ 
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                            <tr>        
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TK
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    REVENUS FINANCIERS ET ASSIMILÉS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TK')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TK')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"  style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TL
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    REPRISES DE PROVISIONS ET DE DEPRECIATIONS FINANCIÈRES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TL')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TL')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TM
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    TRANSFERT DE CHARGES FINANCIÈRES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TM')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TM')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RM
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    FRAIS FINANCIERS ET CHARGES ASSIMILÉES
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RM')]))"/>
+                                </td>
+                                
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RM')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RN
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    DOTATIONS AUX AMORTISSEMENTS, AUX PROVISIONS ET DEPRECIATIONS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RN')]))"/>
+                                </td>
+                                
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RN')]))"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #eae5e5">
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XF</b>
+                                </td>  
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>RESULTAT FINANCIER</b> (Som de TK à RN)
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XF'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XF'))"/>
+                                </td>
+
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                            <tr style="background-color: #eae5a5">
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XG</b>
+                                </td>   
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>RESULTAT DES ACTIVITÉS ORDINAIRES</b> (XE+XF)
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XG'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XG'))"/>
+                                </td>
+
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                                <tr>
+
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TN
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    PRODUITS DES CESSIONS D'IMMOBILISATION
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TN')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TN')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                TO
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    AUTRES PRODUITS HAO
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[1].get('TO')]))"/>
+                                </td>
+                                <td align="right" class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[1].get('TO')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RO
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    VALEURS COMPTABLES DES CESSIONS D'IMMOBILISATIONS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RO')]))"/>
+                                </td>
+                                
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RO')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RP
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    AUTRES CHARGES HAO
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RP')]))"/>
+                                </td>
+                                
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RP')]))"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #eae5a5">
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XH</b>
+                                 </td>  
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>RESULTAT HORS ACTIVITÉS ORDINAIRES</b> (Som de TN à RP)
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XH'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XH'))"/>
+                                </td>
+
+                            </tr>
+<!-- ############################################################################################################"##### -->
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RQ
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    PARTICIPATIONS DES TRAVAILLEURS
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RQ')]))"/>
+                                </td>
+                                
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RQ')]))"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    RS
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    IMPOTS SUR LE RESULTAT
+                                </td>
+                                <td class="text-center" style=" border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balance') for l in Accounts[0].get('RS')]))"/>
+                                </td>
+                                
+                                <td align="right" class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(sum([ l.get('balancep') for l in Accounts[0].get('RS')]))"/>
+                                </td>
+                            </tr>
+                            <tr style="background-color: #eaa5a5">
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <b>XI</b>
+                                </td>  
+                                <td colspan="1" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>RESULTAT NET</b>(XG+XH+RQ+RS)
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                </td>
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[2].get('XI'))"/>
+                                </td> 
+                                <td class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(Accounts[3].get('XI'))"/>
+                                </td>
+
+                            </tr>
+<!-- ############################################################################################################"##### -->
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="footer">
+                    <div>
+                        <p style="font-size:x-small; margin-top: 2px;" align="center">Direction Générale  Tél : + 237  222 50 70 01 222 50 70 02  Fax : 237 22 22 86 48  BP : 14 411 Boulevard du 20 Mai Yaoundé Cameroun. RC/YAO/2011/B/529 NC: M050400017108N. Site web: www.campost.cm </p>
+                    </div>
+                        <div>
+                            <div align="left" style="display: inline-block">
+                                <p style="font-size: 11px">
+                                    <i>
+                                        Imprimé par LA POSTE REINVENTEE le
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')" />
+                                    </i>
+                                </p>
+                            </div>
+                            <div align="center" style="margin-left: 280px;display: inline-block">
+                                <p style="font-size: 11px;background-color: yellow">
+                                    <span >------------------</span>
+                                </p>
+                            </div>
+                            <div align="right" style="margin-left: 520px;font-size: 12px;display: inline-block">
+                                <ul class="list-inline">
+                                        <span class="page" />/<span class="topage" />
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_dsf_ohada"
+        name="DSF Ohada"
+        web_icon="aft_dsf,static/description/icon.png"
+        groups="account.group_account_user"
+        sequence="11"/>
+
+
+    <menuitem
+        id="menu__dsf"
+        name="DSF OHADA"
+        sequence="6"
+        parent="aft_dsf.menu_dsf_ohada"
+        groups="account.group_account_user"
+       />
+        <menuitem
+            id="menu_dsf_wiz"
+            name="DSF OHADA RAPPORT"
+            sequence="6"
+            parent="aft_dsf.menu__dsf"
+            action="action_account_dsf_menu"
+            groups="account.group_account_user"
+        />
+        <menuitem
+            id="menu_balanc"
+            name="Balance"
+            sequence="2"
+            parent="aft_dsf.menu_dsf_ohada"
+            groups="account.group_account_user"
+        />
+        <menuitem
+            id="menu_balance_exercicen"
+            name="Balance Générale"
+            sequence="2"
+            parent="aft_dsf.menu_balanc"
+            action="action_dsf_balance_menu"
+            groups="account.group_account_user"
+        />       
+        <!-- <menuitem
+            id="menu_balance"
+            name="Balance"
+            sequence="2"
+            parent="aft_dsf.menu_dsf_ohada"
+            action="action_account_dsf_menu"
+            groups="account.group_account_user"
+        /> -->
+</odoo>

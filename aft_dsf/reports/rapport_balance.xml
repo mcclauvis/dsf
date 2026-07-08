@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- <record id="paperformat__paysage" model="report.paperformat">
+        <field name="name">PAPIER FORMAT PAYSAGE (COMPTA)</field>
+        <field name="default" eval="True"/>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_line" eval="True"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="action_report_trial_balance" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat__paysage"/>
+    </record>
+    <record id="action_report_trial_balance_html" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat__paysage"/>
+    </record> -->
+    <template id="rapport_balance">
+        <t t-call="web.html_container">
+                <div class="page">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr class="text-center">
+                                <th class="text-center" align="center" style="padding:4px;  padding-left: 2mm;">
+                                        <span t-esc="res_company.name"/><img class="image" alt="campost" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo)" style="max-height:2.5cm; max-width:4cm; margin-top: 100px;" />                
+                                </th>
+                                <th class="text-center" style="padding:4px;  padding-left: 2mm;" colspan="5">
+                                    <h1>  Balance Générale  </h1><br/> 
+                                    <h5>Complet</h5>
+                                </th>
+                                <th class="text-center" style="padding:4px; padding-left: 2mm;" colspan="2">                        
+                                    <strong>Periode:</strong><br/>
+                                    <p>
+                                        <strong>DU :</strong> <span t-esc="d.strftime('%d/%m/%Y')"/><br/>
+                                        <strong>Au :</strong> <span t-esc="f.strftime('%d/%m/%Y')"/>
+                                    </p>
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table width="100%"  style="width: 100%;border: 2px solid black;border-collapse: collapse;" class="table table-sm table-reports">
+                        <thead style="background-color: #eae5e5">
+                            <tr class="text-center">
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;" rowspan="2">Numéro de Compte</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;" rowspan="2">Intitulé des Comptes</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;" colspan="2">Solde d'ouverture</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;" colspan="2">Mouvement</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;" colspan="2">Solde Cumulé</th>
+                            </tr> 
+                            <tr class="text-center">
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black; border-right: 1px solid black; padding-left: 2mm;">Debit</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black; border-right: 1px solid black; padding-left: 2mm;">Credit</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black; border-right: 1px solid black; padding-left: 2mm;">Debit</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black; border-right: 1px solid black; padding-left: 2mm;">Credit</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black; border-right: 1px solid black; padding-left: 2mm;">Debit</th>
+                                <th class="text-center" style="padding:4px; border-top: 1px solid black; border-right: 1px solid black; padding-left: 2mm;">Credit</th>
+                            </tr> 
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="Accounts" t-as="account">
+                                <td class="text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="account['code']"/>
+                                </td>
+                                <td class="text-left" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span style="color: white;" t-esc="'..'"/>
+                                    <span t-att-style="style" t-esc="account['name']"/>
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                     <span t-att-style="style" t-esc="format_amount_to_integer(account['debitl']) if account['debitl'] > 0.0 else ' '"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(account['creditl']) if account['creditl'] > 0.0 else ' '"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(account['debitn']) if account['debitn'] > 0.0 else ' '"  />
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(account['creditn']) if account['creditn'] > 0.0 else ' '"  />
+                               </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <!-- <span t-att-style="style" t-esc="format_amount_to_integer(account['debt']) if account['debt'] > 0.0 else ' '"  /> -->
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(account['deb']) if account['deb'] > 0.0 else ' '"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <!-- <span t-att-style="style" t-esc="format_amount_to_integer(account['cred']) if account['cred'] > 0.0 else ' '"  /> -->
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(account['cred']) if account['cred'] > 0.0 else ' '"  />
+                               </td>
+                               <!--  ###########################################""-->
+
+                            </tr>
+                            <tr style="background-color: #eae5e5">
+                                <td colspan="2" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>Totaux Comptes de Bilan</b>
+                                </td>
+
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                     <span t-att-style="style" t-esc="format_amount_to_integer(b['debitl'])"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(b['creditl'])"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(b['debitn'])"  />
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(b['creditn'])"  />
+                               </td>
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(b['deb']) if b['deb'] > 0.0 else ' '"  />
+                                    </td>
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(b['cred']) if b['cred'] > 0.0 else ' '"  />
+                                    </td>
+                               <!-- #################################"" -->
+                               <!-- <t t-if="b['deb'] > 0.0">
+                                    <td align="right"  style="background-color:#62fc03;padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(b['deb']) if b['deb'] > 0.0 else ' '"  />
+                                    </td>
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(b['cred']) if b['cred'] > 0.0 else ' '"  />
+                                    </td>
+                               </t>
+                               <t t-if="b['cred'] > 0.0">
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(b['deb']) if b['deb'] > 0.0 else ' '"  />
+                                    </td>
+                                    <td align="right"  style="background-color:#fc4903;padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(b['cred']) if b['cred'] > 0.0 else ' '"  />
+                                    </td>
+                               </t>
+                               <t t-if="b['deb'] == 0.0">
+                                    <t t-if="b['cred'] == 0.0">
+                                            <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                                <span t-att-style="style" t-esc="format_amount_to_integer(b['deb']) if b['deb'] > 0.0 else ' '"  />
+                                            </td>
+                                            <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                                <span t-att-style="style" t-esc="format_amount_to_integer(b['cred']) if b['cred'] > 0.0 else ' '"  />
+                                            </td>
+                                    </t>
+                               </t> -->
+                            </tr>
+                            <tr style="background-color: #eae5e5">
+                                <td colspan="2" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>Totaux Comptes du compte de résultat</b>
+                                </td>
+
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                     <span t-att-style="style" t-esc="format_amount_to_integer(c['debitl'])"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(c['creditl'])"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(c['debitn'])"  />
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(c['creditn'])"  />
+                               </td>
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(c['deb']) if c['deb'] > 0.0 else ' '"  />
+                                    </td>
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(c['cred']) if c['cred'] > 0.0 else ' '"  />
+                                    </td>
+                            </tr>
+
+                            <tr style="background-color: #eae5a5">
+                                <td colspan="2" align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <b>Totaux de la Balance</b>
+                                </td>
+
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                     <span t-att-style="style" t-esc="format_amount_to_integer(t['debitl'])"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(t['creditl'])"  />
+                                </td>
+                                <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(t['debitn'])"  />
+                                </td>
+                                <td align="right" style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                    <span t-att-style="style" t-esc="format_amount_to_integer(t['creditn'])"  />
+                               </td>
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(t['deb']) if t['deb'] > 0.0 else ' '"  />
+                                    </td>
+                                    <td align="right"  style="padding:4px; border-top: 1px solid black;border-right: 1px solid black; padding-left: 2mm;">
+                                        <span t-att-style="style" t-esc="format_amount_to_integer(t['cred']) if t['cred'] > 0.0 else ' '"  />
+                                    </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="footer">
+                    <div>
+                        <p style="font-size:x-small; margin-top: 2px;" align="center">Direction Générale  Tél : + 237  222 50 70 01 222 50 70 02  Fax : 237 22 22 86 48  BP : 14 411 Boulevard du 20 Mai Yaoundé Cameroun. RC/YAO/2011/B/529 NC: M050400017108N. Site web: www.campost.cm </p>
+                    </div>
+                        <div>
+                            <div align="left" style="display: inline-block">
+                                <p style="font-size: 11px">
+                                    <i>
+                                        Imprimé par LA POSTE REINVENTEE le
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')" />
+                                    </i>
+                                </p>
+                            </div>
+                            <div align="center" style="margin-left: 280px;display: inline-block">
+                                <p style="font-size: 11px;background-color: yellow">
+                                    <span style="color: yellow">------------------</span>
+                                </p>
+                            </div>
+                            <div align="right" style="margin-left: 520px;font-size: 12px;display: inline-block">
+                                <ul class="list-inline">
+                                        <span class="page" />/<span class="topage" />
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+        </t>
+    </template>
+</odoo>
